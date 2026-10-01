@@ -11,6 +11,4 @@ COPY ./tools/script.sh /tools/script.sh
     
 RUN chmod +x /tools/script.sh
 
-EXPOSE 3306
-
 ENTRYPOINT [ "/tools/script.sh" ]
