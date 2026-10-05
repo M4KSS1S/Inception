@@ -34,6 +34,8 @@ if ! wp core is-installed --allow-root; then
     --admin_email="$WORDPRESS_ADMIN_EMAIL" \
     --skip-email \
     --allow-root
+fi
+if ! wp user get "$WORDPRESS_USER" --allow-root >/dev/null 2>&1; then
     wp user create \
     "$WORDPRESS_USER" \
     "$WORDPRESS_USER_EMAIL" \

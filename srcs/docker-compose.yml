@@ -20,6 +20,23 @@ services:
     restart: always
     depends_on:
       - mariadb
+
+
+  nginx:
+    build: ./requirements/nginx
+    ports:
+      - "443:443"
+    volumes:
+      - wordpress_data:/var/www/html/wordpress
+    networks:
+      - inception
+    environment:
+      DOMAIN_NAME: ${DOMAIN_NAME}
+    depends_on:
+      - wordpress
+    restart: always
+
+
   mariadb:
     build: ./requirements/mariadb
     volumes:
@@ -34,6 +51,16 @@ services:
     restart: always
 volumes:
   mariadb_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/m4ks/data/mariadb
   wordpress_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/m4ks/data/wordpress
 networks:
   inception:
