@@ -4,6 +4,10 @@
 mkdir -p /run/php
 mkdir -p /var/www/html/wordpress
 
+MYSQL_PASSWORD="$(cat /run/secrets/mysql_password)"
+WORDPRESS_ADMIN_PASSWORD="$(cat /run/secrets/wordpress_admin_password)"
+WORDPRESS_USER_PASSWORD="$(cat /run/secrets/wordpress_user_password)"
+
 until mariadb -h mariadb -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE" -e "SELECT 1;" >/dev/null 2>&1
 do
     echo "Waiting for MariaDB..."

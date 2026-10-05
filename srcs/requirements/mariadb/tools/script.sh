@@ -3,6 +3,8 @@
 mkdir -p /run/mysqld
 chown mysql:mysql /run/mysqld
 
+MYSQL_PASSWORD="$(cat /run/secrets/mysql_password)"
+MYSQL_ROOT_PASSWORD="$(cat /run/secrets/mysql_root_password)"
 
 if [ ! -f "/var/lib/mysql/.initialized" ]; then
     mariadb-install-db --user=mysql --datadir=/var/lib/mysql
