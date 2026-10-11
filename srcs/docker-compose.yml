@@ -21,6 +21,7 @@ services:
       - wordpress_admin_password
     depends_on:
       - mariadb
+    image: wordpress
 
 
 
@@ -37,6 +38,7 @@ services:
     depends_on:
       - wordpress
     restart: always
+    image: nginx
 
 
   mariadb:
@@ -52,6 +54,7 @@ services:
     secrets:
       - mysql_password
       - mysql_root_password
+    image: mariadb
 volumes:
   mariadb_data:
     driver: local
