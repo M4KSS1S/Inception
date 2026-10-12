@@ -17,6 +17,7 @@ clean:
 
 fclean:
 	$(COMPOSE) down -v
+	-docker run --rm -v $(DATA_DIR):/data debian:bookworm /bin/rm -rf /data/mariadb /data/wordpress
 	rm -rf $(MARIADB_DIR)
 	rm -rf $(WORDPRESS_DIR)
 

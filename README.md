@@ -1,19 +1,19 @@
-This project has been created as part of the 42 curriculum by smaksiss.
+*This project has been created as part of the 42 curriculum by smaksiss.*
 
 # Description
 
 Inception is a system-administration project focused on building a small
 multi-service infrastructure with Docker and Docker Compose.
 
-The project seperate every service into it's own container :
+The project separates every service into its own container:
 
 - Mariadb
 - Nginx with TLS
 - Wordpress with PHP-FPM
 
-The services communicate through Docker network, while persistent data been stored in Docker named volums
+The services communicate through a Docker network, while persistent data is stored in Docker named volumes.
 
-Secrets and passwords are handled through secret files while other env vars been stored in .env file
+Secrets and passwords are handled through secret files, while other environment variables are stored in the `.env` file.
 
 ## Architecture 
 ```
