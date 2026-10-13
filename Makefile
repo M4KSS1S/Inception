@@ -7,7 +7,7 @@ WORDPRESS_DIR = $(DATA_DIR)/wordpress
 all:
 	mkdir -p $(MARIADB_DIR)
 	mkdir -p $(WORDPRESS_DIR)
-	$(COMPOSE) up -d
+	$(COMPOSE) up -d --build --pull never
 
 down:
 	$(COMPOSE) down
@@ -17,8 +17,8 @@ clean:
 
 fclean:
 	$(COMPOSE) down -v
-	rm -rf $(MARIADB_DIR)
-	rm -rf $(WORDPRESS_DIR)
+	sudo rm -rf $(MARIADB_DIR)
+	sudo rm -rf $(WORDPRESS_DIR)
 
 re: fclean all
 

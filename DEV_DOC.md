@@ -85,8 +85,8 @@ wordpress_data
 Their host data is stored in:
 
 ```text
-/home/m4ks/data/mariadb
-/home/m4ks/data/wordpress
+/home/smaksiss/data/mariadb
+/home/smaksiss/data/wordpress
 ```
 
 MariaDB mounts its volume at:
