@@ -1,6 +1,8 @@
+name: inception
 services:
   wordpress:
     build: ./requirements/wordpress
+    image: wordpress
     volumes:
       - wordpress_data:/var/www/html/wordpress
     networks:
@@ -21,12 +23,12 @@ services:
       - wordpress_admin_password
     depends_on:
       - mariadb
-    image: wordpress
 
 
 
   nginx:
     build: ./requirements/nginx
+    image: nginx
     ports:
       - "443:443"
     volumes:
@@ -38,11 +40,11 @@ services:
     depends_on:
       - wordpress
     restart: always
-    image: nginx
 
 
   mariadb:
     build: ./requirements/mariadb
+    image: mariadb
     volumes:
       - mariadb_data:/var/lib/mysql
     environment:
@@ -54,7 +56,6 @@ services:
     secrets:
       - mysql_password
       - mysql_root_password
-    image: mariadb
 volumes:
   mariadb_data:
     driver: local
